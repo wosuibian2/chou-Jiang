@@ -1,0 +1,24 @@
+<!--pages/history/history.wxml-->
+<navigation-bar title="中奖记录" back="{{true}}" color="white" background="#8B5CF6" bindback="onBack"></navigation-bar>
+
+<view class="page-container">
+  <view class="history-controls">
+    <view class="switch-group">
+      <text class="switch-label">自动去重</text>
+      <switch class="switch" checked="{{isDedupe}}" bindchange="toggleDedupe" color="#8B5CF6" />
+    </view>
+    <text class="clear-btn" bindtap="clearHistory">清空记录</text>
+  </view>
+
+  <scroll-view class="history-scroll" scroll-y type="list" wx:if="{{history.length > 0}}">
+    <view class="history-list">
+      <view class="history-item" wx:for="{{history}}" wx:key="index">
+        <text class="item-number">{{item.number}}</text>
+        <text class="item-time">{{item.time}}</text>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="empty-tip" wx:else>
+    <text>暂无中奖记录</text>
+  </view>
+</view>

@@ -1,7 +1,6 @@
 // pages/index/index.js
 Page({
     data: {
-        currentView: 'lottery',
         startNum: 1,
         endNum: 100,
         currentNumber: '?',
@@ -16,7 +15,6 @@ Page({
 
     onLoad: function() {
         const raw = wx.getStorageSync('lottery_history') || [];
-        // 兼容旧数据格式(纯数字数组)迁移为对象数组
         const history = raw.map(item => {
             if (typeof item === 'number') {
                 return { number: item, time: '历史记录' };
@@ -24,6 +22,30 @@ Page({
             return item;
         });
         this.setData({ history: history });
+        const startNum = wx.getStorageSync('lottery_start');
+        const endNum = wx.getStorageSync('lottery_end');
+        if (startNum !== '' && endNum !== '') {
+            this.setData({ startNum: startNum, endNum: endNum });
+        }
+        const isDedupe = wx.getStorageSync('lottery_dedupe');
+        if (isDedupe !== '') {
+            this.setData({ isDedupe: isDedupe });
+        }
+    },
+
+    onShow: function() {
+        const raw = wx.getStorageSync('lottery_history') || [];
+        const history = raw.map(item => {
+            if (typeof item === 'number') {
+                return { number: item, time: '历史记录' };
+            }
+            return item;
+        });
+        this.setData({ history: history });
+        const isDedupe = wx.getStorageSync('lottery_dedupe');
+        if (isDedupe !== '') {
+            this.setData({ isDedupe: isDedupe });
+        }
     },
 
     formatTime: function() {
@@ -32,24 +54,20 @@ Page({
         return pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
     },
 
-    switchToHistory: function() {
-        this.setData({ currentView: 'history' });
-    },
-
-    switchToLottery: function() {
-        this.setData({ currentView: 'lottery' });
+    goToHistory: function() {
+        wx.navigateTo({ url: '/pages/history/history' });
     },
 
     onInputStart: function(e) {
-        this.setData({ startNum: parseInt(e.detail.value) || 0 });
+        const val = parseInt(e.detail.value) || 0;
+        this.setData({ startNum: val });
+        wx.setStorageSync('lottery_start', val);
     },
 
     onInputEnd: function(e) {
-        this.setData({ endNum: parseInt(e.detail.value) || 0 });
-    },
-
-    toggleDedupe: function(e) {
-        this.setData({ isDedupe: e.detail.value });
+        const val = parseInt(e.detail.value) || 0;
+        this.setData({ endNum: val });
+        wx.setStorageSync('lottery_end', val);
     },
 
     getRandomNum: function(min, max) {
@@ -84,22 +102,30 @@ Page({
         this.setData({ isRunning: false, timer: null });
 
         const { startNum, endNum, history, isDedupe } = this.data;
+        const excludedSet = new Set(wx.getStorageSync('excluded_numbers') || []);
         let finalNum;
 
         if (isDedupe) {
             const usedSet = new Set(history.map(item => item.number));
-            const total = endNum - startNum + 1;
-            if (usedSet.size >= total) {
+            const remaining = [];
+            for (let i = startNum; i <= endNum; i++) {
+                if (!usedSet.has(i) && !excludedSet.has(i)) remaining.push(i);
+            }
+            if (remaining.length === 0) {
                 wx.showToast({ title: '数字已用完，请清空记录', icon: 'none' });
                 return;
             }
-            const remaining = [];
-            for (let i = startNum; i <= endNum; i++) {
-                if (!usedSet.has(i)) remaining.push(i);
-            }
             finalNum = remaining[Math.floor(Math.random() * remaining.length)];
         } else {
-            finalNum = this.getRandomNum(startNum, endNum);
+            const remaining = [];
+            for (let i = startNum; i <= endNum; i++) {
+                if (!excludedSet.has(i)) remaining.push(i);
+            }
+            if (remaining.length === 0) {
+                wx.showToast({ title: '无可用数字', icon: 'none' });
+                return;
+            }
+            finalNum = remaining[Math.floor(Math.random() * remaining.length)];
         }
 
         const record = { number: finalNum, time: this.formatTime() };
@@ -214,19 +240,5 @@ Page({
             }, 1500);
             this.setData({ hiddenTapCount: count, hiddenTapTimer: timer });
         }
-    },
-
-    clearHistory: function() {
-        wx.showModal({
-            title: '提示',
-            content: '确定要清空所有记录吗？清空后数字将重新参与抽奖。',
-            success: (res) => {
-                if (res.confirm) {
-                    wx.removeStorageSync('lottery_history');
-                    this.setData({ history: [] });
-                    wx.showToast({ title: '已清空', icon: 'success' });
-                }
-            }
-        });
     }
 })

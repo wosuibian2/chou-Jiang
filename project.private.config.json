@@ -1,8 +1,8 @@
 {
-  "libVersion": "3.16.1",
+  "libVersion": "3.14.3",
   "projectname": "choujiang",
   "setting": {
-    "urlCheck": true,
+    "urlCheck": false,
     "coverView": true,
     "lazyloadPlaceholderEnable": false,
     "skylineRenderEnable": false,

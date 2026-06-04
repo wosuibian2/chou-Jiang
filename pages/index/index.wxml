@@ -1,11 +1,10 @@
 <!--pages/index/index.wxml-->
-<navigation-bar title="{{currentView === 'history' ? '中奖记录' : '幸运抽奖机'}}" back="{{currentView === 'history' ? true : false}}" color="white" background="#8B5CF6" bindback="switchToLottery"></navigation-bar>
+<navigation-bar title="幸运抽奖机" color="white" background="#8B5CF6"></navigation-bar>
 
 <!-- 彩带特效画布 -->
 <canvas id="confetti" type="2d" class="confetti-canvas"></canvas>
 
-<!-- 抽奖页面 -->
-<view class="page-container" wx:if="{{currentView === 'lottery'}}">
+<view class="page-container">
   <view class="setting-area">
     <view class="input-group">
       <text class="label">起始</text>
@@ -28,7 +27,7 @@
       </button>
     </view>
 
-    <view class="history-entry" bindtap="switchToHistory">
+    <view class="history-entry" bindtap="goToHistory">
       <text class="entry-label">中奖记录</text>
       <view class="entry-right">
         <text class="entry-count" wx:if="{{history.length > 0}}">{{history.length}}条</text>
@@ -36,28 +35,5 @@
         <text class="entry-arrow">›</text>
       </view>
     </view>
-  </view>
-</view>
-
-<!-- 中奖记录页面 -->
-<view class="page-container history-page" wx:if="{{currentView === 'history'}}">
-  <view class="history-controls">
-    <view class="switch-group">
-      <text class="switch-label">自动去重</text>
-      <switch class="switch" checked="{{isDedupe}}" bindchange="toggleDedupe" color="#8B5CF6" />
-    </view>
-    <text class="clear-btn" bindtap="clearHistory">清空记录</text>
-  </view>
-
-  <scroll-view class="history-scroll" scroll-y type="list" wx:if="{{history.length > 0}}">
-    <view class="history-list">
-      <view class="history-item" wx:for="{{history}}" wx:key="index">
-        <text class="item-number">{{item.number}}</text>
-        <text class="item-time">{{item.time}}</text>
-      </view>
-    </view>
-  </scroll-view>
-  <view class="empty-tip" wx:else>
-    <text>暂无中奖记录</text>
   </view>
 </view>
