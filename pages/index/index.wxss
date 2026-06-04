@@ -1,0 +1,262 @@
+/* pages/index/index.wxss */
+page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 30rpx;
+    background-color: #F3F4F6;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+/* 设置区域 */
+.setting-area {
+    display: flex;
+    justify-content: space-between;
+    gap: 20rpx;
+    margin-bottom: 40rpx;
+    background: #fff;
+    padding: 24rpx 30rpx;
+    border-radius: 20rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.label {
+    font-size: 28rpx;
+    color: #374151;
+    margin-right: 16rpx;
+}
+
+.input {
+    flex: 1;
+    height: 70rpx;
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 12rpx;
+    text-align: center;
+    font-size: 32rpx;
+    color: #111827;
+}
+
+/* 抽奖核心区域 */
+.lottery-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    position: relative;
+}
+
+.hidden-btn {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22rpx;
+    color: #F3F4F6;
+    z-index: 1;
+    padding: 10rpx 20rpx;
+}
+
+.number-box {
+    width: 380rpx;
+    height: 380rpx;
+    background: linear-gradient(145deg, #8B5CF6, #6D28D9);
+    border-radius: 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 60rpx;
+    box-shadow: 0 20rpx 40rpx rgba(139, 92, 246, 0.4);
+    position: relative;
+    transition: all 0.3s;
+}
+
+.number-box.running {
+    animation: shake 0.1s infinite;
+    box-shadow: 0 0 0 20rpx rgba(139, 92, 246, 0.2);
+}
+
+@keyframes shake {
+    0% { transform: translate(2rpx, 2rpx) rotate(0deg); }
+    25% { transform: translate(-2rpx, -2rpx) rotate(-1deg); }
+    50% { transform: translate(2rpx, -2rpx) rotate(1deg); }
+    75% { transform: translate(-2rpx, 2rpx) rotate(-1deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.number-text {
+    font-size: 160rpx;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 4rpx 6rpx rgba(0,0,0,0.2);
+    font-family: 'Arial', sans-serif;
+}
+
+.btn-group {
+    width: 100%;
+    margin-bottom: 40rpx;
+}
+
+.btn {
+    width: 100% !important;
+    height: 100rpx;
+    border-radius: 50rpx;
+    font-size: 36rpx;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: linear-gradient(145deg, #F59E0B, #D97706);
+    color: white;
+    box-shadow: 0 10rpx 20rpx rgba(245, 158, 11, 0.3);
+}
+
+.btn::after {
+    border: none;
+}
+
+.btn.disabled {
+    background: linear-gradient(145deg, #EF4444, #B91C1C);
+    box-shadow: 0 10rpx 20rpx rgba(239, 68, 68, 0.3);
+}
+
+/* 中奖记录入口 */
+.history-entry {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 28rpx 30rpx;
+    border-radius: 16rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+
+.entry-label {
+    font-size: 30rpx;
+    color: #1F2937;
+    font-weight: 500;
+}
+
+.entry-right {
+    display: flex;
+    align-items: center;
+}
+
+.entry-count {
+    font-size: 26rpx;
+    color: #8B5CF6;
+    margin-right: 10rpx;
+}
+
+.entry-count.empty {
+    color: #9CA3AF;
+}
+
+.entry-arrow {
+    font-size: 36rpx;
+    color: #D1D5DB;
+}
+
+/* 彩带特效画布 */
+.confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* 中奖记录页面 */
+.history-scroll {
+    flex: 1;
+    overflow: hidden;
+}
+
+.history-page {
+    background-color: #F3F4F6;
+}
+
+.history-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 24rpx 30rpx;
+    border-radius: 16rpx;
+    margin-bottom: 24rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+
+.switch-group {
+    display: flex;
+    align-items: center;
+}
+
+.switch-label {
+    font-size: 28rpx;
+    color: #374151;
+    margin-right: 12rpx;
+}
+
+.clear-btn {
+    color: #EF4444;
+    font-size: 28rpx;
+    padding: 8rpx 20rpx;
+    border: 1px solid #FCA5A5;
+    border-radius: 8rpx;
+}
+
+.history-list {
+    background: #fff;
+    border-radius: 16rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 26rpx 30rpx;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.item-number {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #8B5CF6;
+}
+
+.item-time {
+    font-size: 24rpx;
+    color: #9CA3AF;
+}
+
+.empty-tip {
+    text-align: center;
+    color: #9CA3AF;
+    font-size: 28rpx;
+    padding: 100rpx 0;
+}
